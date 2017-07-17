@@ -1,4 +1,4 @@
-<img src="https://github.com/AG-Philipsen/BaHaMAS/blob/images/Logo.png?raw=true" align="right" width="20%" height="20%"/>
+<img src="https://github.com/AG-Philipsen/BaHaMAS/blob/images/Logo.png?raw=true" align="right" width="30%" height="30%"/>
 
 # BaHaMAS
 
