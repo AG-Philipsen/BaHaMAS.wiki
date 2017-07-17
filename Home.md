@@ -1,4 +1,4 @@
-![Cover](https://github.com/AG-Philipsen/BaHaMAS/blob/images/CoverDocumentation.png?raw=true)
+[[images/DocumentationCover.png]]
 
 ***
 
