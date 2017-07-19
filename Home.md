@@ -30,8 +30,9 @@ These are part of the reasons that led us to develop BaHaMAS, a ***Ba**sh **Ha**
 
 There are branches of physics in which numerical simulations play a central role, but still computer programming is often seen as an annoying step, needed to obtain results.
 As a consequence the code has just to work and in some worse cases it has just to give reasonable results<sup>1</sup>.
-Not to mention how the code is implemented. When it comes to style it seems that the more cryptic the better and people are proud of it.
-Pity that such codes are released and people are then trying to use or even modify them<sup>2</sup>.
+Not to mention how the code is implemented.
+When it comes to style it seems that the more cryptic the better and people are proud of it (withouth being aware that, indeed, they produced a [big ball of mud](https://en.wikipedia.org/wiki/Big_ball_of_mud)).
+Pity that such codes are released and other innocent people are then trying to use or even modify them, without being warned, as Virgilio and Dante were, by a sentence like [*«Lasciate ogni speranza, voi ch'intrate»*](https://en.wikiquote.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_8_(Canto_III_-_Abandon_all_hope_ye_who_enter_here).jpg) <sup>2</sup>.
 
 To generalise is always bad and, to be fair, there are also physicists that fight against this unhealthy habit and it is important to give credit to them.
 To spend time to increase the quality of the code is worthy, not a waste of time!
