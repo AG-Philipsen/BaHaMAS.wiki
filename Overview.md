@@ -27,13 +27,13 @@ These only differ in few aspects, like the values of the entries in the input fi
 In order to deal effectively with the problem of changing the values of the physical parameters in the input file of each simulation, but also to keep the project folder tided up as much as possible, `BaHaMAS` works assuming that a precise folder structure is imposed by the user.
 In particular, **5 parameters** must be **contained in the path** and their values, which are extracted and used by `BaHaMAS`, need to appear in a given order and to match a fixed format.
 
-| Position | Parameter | Prefix | [Extended Regular Expression](https://en.wikipedia.org/wiki/Regular_expression#POSIX_basic_and_extended) |
-| :------: | :-------: | :----: | :------: |
-|     0    | Number of flavours                  | `Nf`   | `[0-9]([.][0-9])?` |
-|     1    | Purely imaginary chemical potential | `mui`  | `(0\|PiT)`         |
-|     2    | Bare quark mass                     | `mass` or `k` | `[0-9]{4}`         |
-|     3    | Temporal lattice extent             | `nt`   | `[0-9]{1,2}`       |
-|     4    | Spatial lattice extent              | `ns`   | `[0-9]{1,2}`       |
+| Position | Parameter | Prefix | [Extended Reg. Ex.](https://en.wikipedia.org/wiki/Regular_expression#POSIX_basic_and_extended) |
+| :------: | :-------: | :----: | :------: | 
+|     0    | Number of flavours      | `Nf`   | `[0-9]([.][0-9])?` |
+|     1    | Purely imaginary &mu;   | `mui`  | `(0\|PiT)`         |
+|     2    | Bare quark mass         | `mass` or `k` | `[0-9]{4}`  |
+|     3    | Temporal lattice extent | `nt`   | `[0-9]{1,2}`       |
+|     4    | Spatial lattice extent  | `ns`   | `[0-9]{1,2}`       |
 
 A typical path reads something like `/pathToSubmitDisk/nameOfTheProject/NfX/muiX/massXXXX/ntX/nsXX`, where the `X's` replace actual values.
 The four digits following the mass parameter are intended to be the decimal ones, i.e. `mass4500` means `m = 0.45`.
@@ -92,3 +92,10 @@ The have been sketched in the following picture, about which any further comment
 [[images/BetaFolderScheme.png]]
 
 Thermalised configurations are stored using a fixed naming scheme, too.
+The physical parameters as well as the type of thermalisation are part of the file-name.
+Possible examples are
+* `conf.NfX_muiX_massXXXX_ntXX_nsXX_bX.XXXX_sXXXX_fromHot1000` 
+* `conf.NfX_muiX_massXXXX_ntXX_nsXX_bX.XXXX_sXXXX_fromConf4000` 
+
+where the number at the end indicates how many trajectories have been done in the thermalisation.
+
