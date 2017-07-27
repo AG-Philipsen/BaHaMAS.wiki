@@ -17,7 +17,9 @@ In principle, all these operations can be carried out when needed just editing, 
 But if one considers that in a typical real project hundreds of simulations are run at the same time and all checked everyday, it should be clear that *working by hand is **deadly** uncomfortable and inefficient!*
 
 
-`BaHaMAS` offers an automatised implementation of each step described above, together with some useful features to keep under control the full project.
+`BaHaMAS` offers an automatised implementation of each step described above, together with some useful features to keep under control the full project. 
+Refer to the [Getting Started](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started) section to discover them!
+Here in the following you can find some general design decision, which are important to know in order to use the software.
 
 
 ## The physical parameters in the path
@@ -47,9 +49,15 @@ However, all the information above is not hard-coded around in the code, but it 
 This will help in the future to make further generalisations.
 
 
+## The beta values
+
+Once fixed the parameters contained in the path (i.e. when being inside a `[...]/NfX/muiX/massXXXX/ntX/nsXX` folder), the main remaining one is the value of beta, the lattice coupling.
+`BaHaMAS` uses a [betas file](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#betasFile) where the different values of betas at which simulations are run can be specified.
+This is especially convenient because it avoids to always have to specify the values of beta and, moreover, it is possible to easily operate on a subset of the simulations just commenting out some lines in the betas file.
+
 ## The thermalisation procedure 
 
-In finite temperature LQCD, it is common to make a scan in temperature, running a set of simulations at different value of beta.
+In finite temperature LQCD, it is common to make a scan in temperature, running a set of simulations at different values of beta.
 Since the equilibrium probability distributions of the Markov chains will not be completely different using the same set of physical parameters and varying only beta by a small amount, it is often convenient (in terms of resources) to perform one single thermalisation from a random configuration at a particular beta and then re-thermalise at the other betas using as starting configuration the last one produced in the first thermalisation.
 Later on, the real configuration production can start, using if needed several replica (often referred as *chains* in the following).
 
@@ -76,18 +84,20 @@ This part should be discarded when the data are analysed.
 
 `BaHaMAS` is able to deal with both strategies described above.
 It is up to the user to decide how to behave.
-During the thermalisation phase, `BaHaMAS` needs only to know where to store the thermalised configurations in order to be able to start the following run(s).
-It will, then, creates beta folders using a fixed naming scheme.
-In general, a beta folder is named `bX.XXXX_sYYYY_suffix`, where `b` and `s` are the beta and the seed prefixes, respectively, while the `suffix` is either `thermalizeFromHot` or `thermalizeFromConf` or `continueWithNewChain`.
-At the moment, all throughout `BaHaMAS` the beta and the seed follow some fixed notation.
+During the thermalisation phase, `BaHaMAS` needs only to know where to store or find the thermalised configurations in order to be able to start the following run(s). Refer to the description of [the command line options](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#commandLine) to get more information about the logic implemented in the software.
+
+
+All the file referring to the same simulation will be produced in a beta folder, which is created using a fixed naming scheme.
+In general, it is named `bX.XXXX_sYYYY_suffix`, where `b` and `s` are the beta and the seed prefixes, respectively, while the `suffix` is either `thermalizeFromHot` or `thermalizeFromConf` or `continueWithNewChain`.
+At the moment, all throughout `BaHaMAS`, the beta and the seed follow some fixed notation.
 
 |          | Prefix | Extended Regular Expression |
 | :------: | :----: | :-------------------------: |
 | **Beta** |   `b`  | `[0-9][.][0-9]{4}`          |
 | **Seed** |   `s`  | `[0-9]{4}`                  |
 
-During the job submission or at the end of a simulation the thermalisation phase, `BaHaMAS` automatically perform some reading or writting operations from and to the thermalised configuration folders.
-The have been sketched in the following picture, about which any further comment should not be necessary.
+During the job submission or at the end of a simulation in the thermalisation phase, `BaHaMAS` automatically perform some reading or writing operations from or to the thermalised configuration folder.
+This has been sketched in the following picture, about which any further comment should not be necessary.
 
 [[images/BetaFolderScheme.png]]
 
@@ -98,4 +108,3 @@ Possible examples are
 * `conf.NfX_muiX_massXXXX_ntXX_nsXX_bX.XXXX_sXXXX_fromConf4000` 
 
 where the number at the end indicates how many trajectories have been done in the thermalisation.
-
