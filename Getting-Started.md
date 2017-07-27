@@ -32,7 +32,7 @@ Since only the minimal information is contained there, we described here in the 
 #### Mutually exclusive options
 
 | Short |         Long option        | Description |
-| :---: |         :---------:        |             |
+| :---: |         :---------:        |     ---     |
 |       | `--setup`                  | Use this option to start the `BaHaMAS` [interactive setup](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setup). |
 ||||
 |       | `--completeBetasFile`      | Supposing to have to run many chains for the same beta, it is enough to insert only once the beta in the betas file and then run `BaHaMAS` with this option. In this way, new chains are added to the beta file in order to have as many chains as specified as value of the option. If no number is specified, 4 is used. New seeds are randomly drawn. |
@@ -56,7 +56,7 @@ Since only the minimal information is contained there, we described here in the 
 #### Optional options
 
 | Short |         Long option        | Description |
-| :---: |         :---------:        |             |
+| :---: |         :---------:        |     ---     |
 |       | `--jobscript_prefix`       | Prefix for the job-script file. |
 |       | `--nflavor_prefix` <br/> `--chempot_prefix` <br/> `--mass_prefix` <br/> `--ntime_prefix` <br/> `--nspace_prefix` <br/> `--beta_prefix` <br/> `--seed_prefix` | These command line options can be used to change the prefixes for the different parameters that appear in the path and in the names of files. They are thought to be used for small testing purposes, for example to run a simulation test in a different folder without messing up the real project folders. Even if technically possible, we discourage the use of these option to permanently use different prefixes in the path, since this would imply to always run `BaHaMAS` with these options to always change the prefixes. Use the default values for long projects. |
 |       | `--betasfile`              | Name of the betas file. |
