@@ -5,7 +5,7 @@ As user, there are some aspects you should keep in mind before starting.
 They are here in the following summarised.
 
 * `BaHaMAS` has been developed for **Linux only**.
-If the supercomputer you need to work on has a different operative system, you cannot unfortunately take advantage of our software.
+If the supercomputer you need to work on has a different operative system, you probably cannot take advantage of our software.
 * **Coloured output** play a central role in `BaHaMAS`. 
 It is not only matter of aesthetics, but often colours have a meaning.
 Thus, if you decide to disable colours in the setup phase, consider that you will loose some functionality, too.
