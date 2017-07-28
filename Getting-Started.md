@@ -160,12 +160,13 @@ Few remarks are probably helpful.
 * The `submitDiskGlobalPath`, `runDiskGlobalPath` and `projectSubpath` variables above could be a bit confusing.
 Basically, they are used to build the global path of the folders from which the jobs are submitted and run.
 In particular:
- - global path from which jobs are submitted:<br>
-   `submitDiskGlobalPath/projectSubpath/parametersPath`
- - global path from which jobs are run:<br>
-   `runDiskGlobalPath/projectSubpath/parametersPath`
+  - global path from which jobs are submitted:<br>
+    `submitDiskGlobalPath/projectSubpath/parametersPath`
+  - global path from which jobs are run:<br>
+    `runDiskGlobalPath/projectSubpath/parametersPath`
 
- where `parametersPath` is [the parameters folder structure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview#the-physical-parameters-in-the-path) `NfX/muiX/massXXXX/ntX/nsXX`.
+
+  where `parametersPath` is [the parameters folder structure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview#the-physical-parameters-in-the-path) `NfX/muiX/massXXXX/ntX/nsXX`.
 
 * Inserting the value of a field in the setup procedure, the content of a **previous** field can be used with the `${...}` syntax, where `...` has to be substituted with the label of the field.
 For example, supposing we want to use the same disk to submit and run simulations, we can write `${BHMAS_submitDiskGlobalPath}` in the `BHMAS_runDiskGlobalPath` field, but **not the vice versa**!
