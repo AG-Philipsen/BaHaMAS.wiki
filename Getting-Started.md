@@ -99,6 +99,7 @@ This option gives access to the [database mode](https://github.com/AG-Philipsen/
 |       | `--partition`              | Name of the partition of the cluster where simulation must be run. |
 |       | `--constraint`             | Hardware constraint for the simulations to be run. |
 |       | `--node`                   | Specific node or node-list to be used. |
+|       | `--resource`               | Specific cluster resource to be used. |
 ||||
 |       | `--doNotUseMultipleChains` | **This option is DEPRECATED and its correctness is not guaranteed!** <br/> The multiple chains nomenclature is disabled. Beta folders are named just as `bX.XXXX` and no seed and no thermalisation are used. It was the first implemented approach which has been only partially maintained. We are not yet sure to completely delete this functionality in the future and, hence, we just discourage its use for the moment. |
 
@@ -106,6 +107,77 @@ This option gives access to the [database mode](https://github.com/AG-Philipsen/
 <a name="setup" />
 
 ## Setting up BaHaMAS
+
+Using the `--setup` option it is possible to configure `BaHaMAS`, providing it with all the user information needed to work properly.
+In the setup, you will be asked to fill out a form with a very rudimentary, but functional GUI.
+`BaHaMAS` is plenty of functionality and, therefore, you will be asked to provide quite some information.
+Nevertheless, if you plan to use only some features (e.g. you would like just to monitor your simulations), then you will not need to fill out the form completely.
+Consider that you can *at any time* run again `BaHaMAS` with the `--setup` option, in order to modify or add some information.
+Moreover, if you did not fill out a needed field, you will be notified running the software.
+
+At the beginning of the setup, you are asked if you would like to activate coloured output.
+Since some functionality is based on colours, we highly recommend to enable this feature.
+At the moment, `BaHaMAS` is thought to be run in a terminal which support 256 colours.
+Around in the web there are some discussion about how to understand [how many colours a terminal emulator supports](https://unix.stackexchange.com/questions/23763/checking-how-many-colors-my-terminal-emulator-supports/23789#23789).
+Even though some people worked on [scripts to get the number of supported colours](https://github.com/l0b0/xterm-color-count), it does not seem to be easy to make a universal script.
+We are aware that using the 256 colours scheme may be a limitation for some user, but on the other hand the [list of terminals supporting 256 colours](https://fedoraproject.org/wiki/Features/256_Color_Terminals#Documentation) seems to be long enough to justify our decision.
+We do not exclude to provide a reduced coloured output support in the future.
+
+As already mentioned, the main part of the setup consists in filling out a form.
+Here in the following some additional information about the meaning of each field.
+
+|       Name of the field          | Description |
+|       :---------------:          | ----------- |
+| `BHMAS_userEmail`                | Email for communications about jobs (e.g. failures). |
+| `BHMAS_submitDiskGlobalPath`     | Disk from which the jobs are submitted. |
+| `BHMAS_runDiskGlobalPath`        | Disk from which the jobs are run. |
+| `BHMAS_GPUsPerNode`              | Number of GPUs per node. |
+| `BHMAS_jobScriptFolderName`      | Name of the folder where the job scripts are collected. |
+| `BHMAS_excludeNodesGlobalPath`   | Local or remote file with the directive to exclude nodes. |
+| `BHMAS_projectSubpath`           | Path to the folder containing the first parameter folder. |
+| `BHMAS_hmcGlobalPath`            | Production executable to be run in jobs. |
+| `BHMAS_inputFilename`            | Name of the input file. |
+| `BHMAS_jobScriptPrefix`          | Prefix of the job-script file name. |
+| `BHMAS_outputFilename`           | Name of the output file (e.g. with measurements). |
+| `BHMAS_acceptanceColumn`         | Number of the column containing the outcome (0 or 1) of the Metropolis step. Numbering starts from 1. |
+| `BHMAS_useRationalApproxFiles`   | Whether to read the approximation coefficients from file. |
+| `BHMAS_rationalApproxGlobalPath` | Folder containing the rational approximation files. |
+| `BHMAS_approxHeatbathFilename`   | Approximation to draw the  pseudofermion fields. |
+| `BHMAS_approxMDFilename`         | Approximation for the molecular dynamics. |
+| `BHMAS_approxMetropolisFilename` | Approximation for the Metropolis test. |
+| `BHMAS_databaseFilename`         | Name of the file containing the database. |
+| `BHMAS_databaseGlobalPath`       | Folder where the the database files are stored. |
+| `BHMAS_inverterGlobalPath`       | Executable to act on produced configuration. |
+| `BHMAS_thermConfsGlobalPath`     | Folder where thermalised configurations are stored. |
+| `BHMAS_maximumWalltime`          | Maximum scheduler wall time, `days-hours:min:sec`. |
+| `BHMAS_walltime`                 | Default jobs wall time, `days-hours:min:sec`. |
+| `BHMAS_clusterPartition`         | Default partition to be used. |
+| `BHMAS_clusterNode`              | Default node or node list to be used.|
+| `BHMAS_clusterConstraint`        | Default hardware constraint to be used.|
+| `BHMAS_clusterGenericResource`   | Default cluster resource selection. |
+
+Few remarks are probably helpful.
+* The `submitDiskGlobalPath`, `runDiskGlobalPath` and `projectSubpath` variables above could be a bit confusing.
+Basically, they are used to build the global path of the folders from which the jobs are submitted and run.
+In particular:
+ - global path from which jobs are submitted:<br>
+   `submitDiskGlobalPath/projectSubpath/parametersPath`
+ - global path from which jobs are run:<br>
+   `runDiskGlobalPath/projectSubpath/parametersPath`
+
+ where `parametersPath` is [the parameters folder structure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview#the-physical-parameters-in-the-path) `NfX/muiX/massXXXX/ntX/nsXX`.
+
+* Inserting the value of a field in the setup procedure, the content of a **previous** field can be used with the `${...}` syntax, where `...` has to be substituted with the label of the field.
+For example, supposing we want to use the same disk to submit and run simulations, we can write `${BHMAS_submitDiskGlobalPath}` in the `BHMAS_runDiskGlobalPath` field, but **not the vice versa**!
+* Unfortunately, the rudimentary GUI to set up `BaHaMAS` does not allow to do any sort of copy and paste.
+This means that the user will have to type a bit more, paying attention when writing the names of the fields.
+The reason behind not using a more advanced GUI is that often `BaHaMAS` is used on clusters and it is in general not guaranteed to have there very sophisticated programs and, actually, the more basic tools are used the better.
+Already, to somehow face this problem, we implemented the `--setup` option using two different tools ([`dialog`](https://linux.die.net/man/1/dialog) and [`whiptail`](https://linux.die.net/man/1/whiptail)).
+It could still happen that none of them is installed and you will be notified about that in case.
+Then, either install one of them or follow the documentation for developer in order to [manually set up `BaHaMAS`](https://github.com/AG-Philipsen/BaHaMAS/wiki/Technicalities) (a very very basic bash knowledge is needed to complete this manual procedure, it should not be a big deal).
+* Some of the fields in the setup refer to default values which will be used if the correspondent command line option is not specified to overwrite them.
+For example, setting `BHMAS_walltime` to `7-00:00:00` will attribute 7 days as default duration of every submitted job.
+Using later the `--walltime` option of `BaHaMAS` allows to change such a duration.
 
 
 <a name="betasFile" />
