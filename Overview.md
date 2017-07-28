@@ -108,3 +108,23 @@ Possible examples are
 * `conf.NfX_muiX_massXXXX_ntXX_nsXX_bX.XXXX_sXXXX_fromConf4000` 
 
 where the number at the end indicates how many trajectories have been done in the thermalisation.
+
+
+## The submit- and the run- disks
+
+Often, on the clusters, there are several storage systems.
+Some are used for permanent files like libraries and executables, some others are just scratch space for temporary files.
+What temporary means depends on the supercomputer policy and sometimes files older than a certain amount of time are automatically deleted by the administrators.
+The general idea is to store important files on disks for which a backup is done and use the scratch space for anything else.
+Unfortunately, sometimes it happens that the backed up space available on the cluster is not large enough and, then, everything is saved on the scratch disk, relying on own backups to avoid accidental losses of data.
+
+`BaHaMAS` interact in a natural way with the standard supercomputer structure.
+Providing it in the [setup procedure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setup) with the location of two disks, which we will call **submit-disk** and **run-disk**, it is possible to store the produced files in these two different places.
+More precisely, the user will create the typical folder structure on the submit-disk, where the input, standard output and job-script files will be created and from where jobs will be submitted.
+At the end of each simulation, the important files (e.g. measurements files) will be here copied from the run-disk.
+The submit-disk is also the main disk from which `BaHaMAS` is run.
+The run-disk, instead, is used to store the output files and the check-points of a simulation, which can be potentially very large files.
+
+Additional folders needed to use some functionality of `BaHaMAS` can be placed anywhere, since it is enough to specify their location in the setup procedure.
+Observe that it is possible and often very convenient to specify the ***same*** location for both disks.
+This is not at all a problem and it is actually the way to go whenever, for example, the available space for permanent files is not large enough.
