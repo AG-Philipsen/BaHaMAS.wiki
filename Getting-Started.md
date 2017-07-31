@@ -61,6 +61,7 @@ This option is thought to be used after having run `BaHaMAS` without any mutuall
 *  **`-i`** or **`--invertConfigurations`**<br>
 This option can be used to run a *measurement executable* onto the produced configurations. At the moment, it is really specific and it is thought to be used in combination with the inverter executable of [CL<sup>2</sup>QCD](https://github.com/AG-Philipsen/cl2qcd), but the plan is to make it more general. More information will be provided when ready.
 
+<a name="continueOption" />
 * **`-c`** or **`--continue`**<br>
 To continue a simulation could mean to restart it from the last available long-term checkpoint, to resume it from a previous one, or to let it continue from the last saved temporary check-point. By check-point is meant the pair of files composed by a gauge configuration and the state of the pseudo-random number generator used in the simulation. Not all software may have the distinction between a long-term (i.e. stored and never overwritten) and a temporary (i.e. overwritten with a given frequency) checkpoint. Usually the files of a long-term check-point contain the trajectory number, while those of a temporary one have a suffix like `.save`. In order to resume the simulation from a long-term check-point, the `r` entry in the [betas file](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#betasFile) has to be used. If this is the case, the beta folder as well as the output file are brought back in time to the desired point (moving the to be deleted files into a `Trash_yyyy-mm-dd_hhmmss` folder created in the beta folder). Specifying the `--continue` option, for each uncommented beta in the betas file, the input file is modified according to the other provided options and according to the information contained in the beta file. Afterwards, the job-script files are created and submitted. Observe that a numeric value could be passed to the option, in order to resume all the simulations until such a trajectory number, but this behaviour could conflict [with other provided information](https://github.com\/AG-Philipsen/BaHaMAS/wiki/Getting-Started#resuming-a-simulation).
 
@@ -185,9 +186,52 @@ Using later the `--walltime` option of `BaHaMAS` allows to change such a duratio
 
 ## The betas file
 
+The betas file shall be used to specify the values of beta at which the simulations have to be run.
+However, it is not just about a list of numbers stored somewhere.
+The betas file can be thought as a local configuration file for a set of simulations and it has to be filled out following few simple rules.
+* Each line corresponds to a different simulation.
+* The value of beta **must** appear in **first position**.
+* All the other fields may be specified in any order using a given prefix.
+* Whole lines or part of them can be commented-out using the `#` symbol.
+
+Using it in a smart way allows to handle simulation in a very convenient and comfortable way.
+`BaHaMAS` is quite strict parsing the betas file and each field has to respect a precise format, which is worth summarising here in the following, together with a short description.
+
+| Prefix | Extended Reg. Expr. | Description |
+| :----: | :-----------------: | ----------- |
+|        | `[0-9][.][0-9]{4}`  | The beta value has to be given in first position without any prefix. Exactly **4** decimal digits must be specified. |
+|  `s`   | `[0-9]{4}` | The **4** digits seed is needed for the pseudo random number generator in the simulation as well as for some folder and file nomenclature. It is then mandatory, unless the (deprecated) option `--doNotUseMultipleChains` is given. |
+|  `i`   | `[0-9]+(-[0-9]+)*` | Using this field, it is possible to specify the number of integration steps that have to be done on each timescale in the Molecular Dynamics part of the simulation. Specify the number of steps separated by a `-` **without spaces**. In this way also the number of time scales to be used will be specified. This field is **mandatory**. |
+|  `r`   | `([0-9]+\|last)` | Optionally, a resume directive can be given, which will be used only in combination with a continue option (e.g. `-c` or `-C`). There are two possibilities. Using the string `rlast`, the simulation will be resumed from the last available long-term check-point. Specifying instead an integer number after the prefix `r`, the simulation will be brought back in history and it will be resumed from an older long-term checkpoint. More information can be found in <a href="#continueOption">the description of the `--continue` option</a>. |
+|  `g`   | `[1-9][0-9]*` | The `g` prefix stands for *goal*. It refers to the statistics that should be accumulated for a simulation. `BaHaMAS` uses this information to determine the number of trajectories to be put in the input file of the simulation. In turn, to do so, the number of the last produced trajectory is read out of the output file and this requires some care from the user. In fact, if an output file is not present (e.g. when starting a simulation), the number specified after the `g` prefix stands for the number of trajectories that have to be produced. If, instead, a simulation is resumed or continued, the goal number refers to the number of the last trajectory that has to be produced. This subtle difference plays a role because a simulation does not always start from trajectory number 0. [Few examples](https://github.com\/AG-Philipsen/BaHaMAS/wiki/Getting-Started#resuming-a-simulation) will clarify the point further. |
+|  `t`   | `[0-9]+([.][0-9]*)?` | This entry may be used to specify an average time needed by the production software to finish one trajectory. If provided, `BaHaMAS` will automatically calculate the wall time to be put in the job-script file. Note that you do not need to put this entry on each line. If provided at least for one line in the betas file, `BaHaMAS` will assume, as time per trajectory for the betas without the `t` field, the specified time for the closest beta. If different times for different seeds are provided for the closest beta, the highest is used. **Attention:** Specifying a wall time in [the setup procedure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setting-up-bahamas) or providing a wall time from command line option will make `BaHaMAS` ignore any `t` field provided in the betas file. |
+
+
+Many restriction imposed in the regular expressions above are due to the origin of `BaHaMAS` and they could change in future.
 
 #### Resuming a simulation
 
+Due to several possibilities implemented in `BaHaMAS` about how to specify the measurements to be done while resuming a simulation, the user could be a bit confused about how these alternatives interact and which one has the priority. 
+The logic followed when using `BaHaMAS` to continue a simulation (e.g. with the `-c` or `-C` option) is quite simple.
+* If the `--measurements` option is given, then it will be used. Otherwise,
+* if the `--continue = [number]` option is given, then it will be used. Otherwise,
+* if the `g[number]` field is present in the betas file, then it will be used. Otherwise,
+* the measurement option in the input file is not modified.
+
+
+From the description provided above about the `g` field in the betas file, it could be not perfectly clear the difference between using this field starting a simulation or continuing it.
+Few examples should help sorting out any question.
+*  Suppose to have done 1000 Monte Carlo steps of thermalisation from hot and 4000 from conf.
+Starting a new chain with `g50000` and supposing it ends without problems will produce a chain with 50000 trajectories, whose last has the number 54999 (counting from 0). 
+If we now want 30000 trajectories more, so 80000 in total, we must write `g85000` in the betas file, since `BaHaMAS` will find an output file and it will read the last trajectory number from it. 
+Giving `g80000` would result in continuing the simulation up to the 80000<sup>th</sup> trajectory, namely in having accumulated only 75000 measurements.
+* Suppose to have done 1000 Monte Carlo steps from hot and that you would like to do 4000 from conf.
+You will need to use `g4000` in the betas file.
+If, let us say, your thermalisation from conf crashes and you wish to resume it at trajectory 3000, then you will need to use `g5000` in the betas file.
+Using again `g4000` would make the simulation stop at the 4000<sup>th</sup> trajectory, having then only 3000 trajectories in the thermalisation from conf.
+* Suppose to have to do the thermalisation from hot and that you wish to do 1000 Monte Carlo steps.
+`g1000` will be the correct field to be used in the betas file, even if the simulation crashes and it needs to be resumed.
+The reason behind this special case is that the number of trajectories produced coincides with the number of the last trajectory (plus one, if the first trajectory is the number 0).
 
 <a name="simulationStatus" />
 
