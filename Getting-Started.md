@@ -200,14 +200,33 @@ Using it in a smart way allows to handle simulation in a very convenient and com
 | Prefix | Extended Reg. Expr. | Description |
 | :----: | :-----------------: | ----------- |
 |        | `[0-9][.][0-9]{4}`  | The beta value has to be given in first position without any prefix. Exactly **4** decimal digits must be specified. |
-|  `s`   | `[0-9]{4}` | The **4** digits seed is needed for the pseudo random number generator in the simulation as well as for some folder and file nomenclature. It is then mandatory, unless the (deprecated) option `--doNotUseMultipleChains` is given. |
+|  `s`   | `[0-9]{4}` | The **4** digits seed is needed for the pseudo random number generator in the simulation as well as for some folder and file nomenclature. It is then **mandatory**, unless the (deprecated) option `--doNotUseMultipleChains` is given. |
 |  `i`   | `[0-9]+(-[0-9]+)*` | Using this field, it is possible to specify the number of integration steps that have to be done on each timescale in the Molecular Dynamics part of the simulation. Specify the number of steps separated by a `-` **without spaces**. In this way also the number of time scales to be used will be specified. This field is **mandatory**. |
-|  `r`   | `([0-9]+\|last)` | Optionally, a resume directive can be given, which will be used only in combination with a continue option (e.g. `-c` or `-C`). There are two possibilities. Using the string `rlast`, the simulation will be resumed from the last available long-term check-point. Specifying instead an integer number after the prefix `r`, the simulation will be brought back in history and it will be resumed from an older long-term checkpoint. More information can be found in <a href="#continueOption">the description of the `--continue` option</a>. |
-|  `g`   | `[1-9][0-9]*` | The `g` prefix stands for *goal*. It refers to the statistics that should be accumulated for a simulation. `BaHaMAS` uses this information to determine the number of trajectories to be put in the input file of the simulation. In turn, to do so, the number of the last produced trajectory is read out of the output file and this requires some care from the user. In fact, if an output file is not present (e.g. when starting a simulation), the number specified after the `g` prefix stands for the number of trajectories that have to be produced. If, instead, a simulation is resumed or continued, the goal number refers to the number of the last trajectory that has to be produced. This subtle difference plays a role because a simulation does not always start from trajectory number 0. [Few examples](https://github.com\/AG-Philipsen/BaHaMAS/wiki/Getting-Started#resuming-a-simulation) will clarify the point further. |
-|  `t`   | `[0-9]+([.][0-9]*)?` | This entry may be used to specify an average time needed by the production software to finish one trajectory. If provided, `BaHaMAS` will automatically calculate the wall time to be put in the job-script file. Note that you do not need to put this entry on each line. If provided at least for one line in the betas file, `BaHaMAS` will assume, as time per trajectory for the betas without the `t` field, the specified time for the closest beta. If different times for different seeds are provided for the closest beta, the highest is used. **Attention:** Specifying a wall time in [the setup procedure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setting-up-bahamas) or providing a wall time from command line option will make `BaHaMAS` ignore any `t` field provided in the betas file. |
+|  `r`   | `([0-9]+\|last)` | **Optionally**, a resume directive can be given, which will be used only in combination with a continue option (e.g. `-c` or `-C`). There are two possibilities. Using the string `rlast`, the simulation will be resumed from the last available long-term check-point. Specifying instead an integer number after the prefix `r`, the simulation will be brought back in history and it will be resumed from an older long-term checkpoint. More information can be found in <a href="#continueOption">the description of the `--continue` option</a>. |
+|  `g`   | `[1-9][0-9]*` | The `g` prefix stands for *goal*. It refers to the statistics that should be accumulated for a simulation. `BaHaMAS` uses this information to determine the number of trajectories to be put in the input file of the simulation. In turn, to do so, the number of the last produced trajectory is read out of the output file and this requires some care from the user. In fact, if an output file is not present (e.g. when starting a simulation), the number specified after the `g` prefix stands for the number of trajectories that have to be produced. If, instead, a simulation is resumed or continued, the goal number refers to the number of the last trajectory that has to be produced. This subtle difference plays a role because a simulation does not always start from trajectory number 0. [Few examples](https://github.com\/AG-Philipsen/BaHaMAS/wiki/Getting-Started#resuming-a-simulation) will clarify the point further. Clearly, it is an **optional** field. |
+|  `t`   | `[0-9]+([.][0-9]*)?` | This entry may be **optionally** used to specify an average time needed by the production software to finish one trajectory. If provided, `BaHaMAS` will automatically calculate the wall time to be put in the job-script file. Note that you do not need to put this entry on each line. If provided at least for one line in the betas file, `BaHaMAS` will assume, as time per trajectory for the betas without the `t` field, the specified time for the closest beta. If different times for different seeds are provided for the closest beta, the highest is used. **Attention:** Specifying a wall time in [the setup procedure](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setting-up-bahamas) or providing a wall time from command line option will make `BaHaMAS` ignore any `t` field provided in the betas file. |
 
 
 Many restriction imposed in the regular expressions above are due to the origin of `BaHaMAS` and they could change in future.
+
+A typical betas file could look like the following
+```
+  5.4280   s4280   i10-23   g95000   t170   rlast
+  5.4280   s3546   i10-23   g95000          rlast
+  5.4280   s6558   i10-23   g95000          rlast
+  5.4280   s0405   i10-23   g95000          rlast
+
+  5.4310   s4310   i10-23   g85000          rlast
+  5.4310   s9410   i10-23   g85000          rlast
+  5.4310   s5407   i10-23   g85000          rlast
+  5.4310   s7846   i10-23   g85000          rlast
+
+# 5.4340   s4340   i10-21   g75000   t165   rlast
+# 5.4340   s3515   i10-21   g75000          rlast
+# 5.4340   s1353   i10-21   g75000          rlast
+# 5.4340   s0604   i10-21   g75000          rlast
+```
+where all the fields have been specified but beta `5.434` has been out commented and it will be ignored by `BaHaMAS`.
 
 #### Resuming a simulation
 
