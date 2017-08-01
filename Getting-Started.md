@@ -210,7 +210,7 @@ Using it in a smart way allows to handle simulation in a very convenient and com
 Many restriction imposed in the regular expressions above are due to the origin of `BaHaMAS` and they could change in future.
 
 A typical betas file could look like the following
-```
+```bash
   5.4280   s4280   i10-23   g95000   t170   rlast
   5.4280   s3546   i10-23   g95000          rlast
   5.4280   s6558   i10-23   g95000          rlast
@@ -256,6 +256,50 @@ The reason behind this special case is that the number of trajectories produced 
 
 ## Getting the simulation status
 
+From where the beta folders are located, the `--liststatus` option of `BaHaMAS` can be used to obtain an overview of the simulations in that folder.
+At the moment, the betas file is completely ignored and all the betas folder are considered.
+Using the secondary option **`--showOnlyQueued`**, only the information about submitted simulations will be displayed.
+The content of each column should be self-explanatory, but since almost each column can be coloured in different ways in order to give a specific information, it is worth going through each of them, explaining the colour scheme we used.
+
+1. The **`Beta`** column</br>
+A short version of the beta folder name is here printed as `X.XXXX_sYYYY_ZZ` where the suffix is `_fH` for thermalisations from hot, `_fC` for thermalisations from conf and `_NC` for new chains.
+A red entry in the `Beta` column signals that for such a simulation some observables have changed despite that, in the Metropolis test, the new configuration has been rejected and the stored configuration is identical to the previous one.
+Usually this is connected to a hardware (e.g. I/O) problem.
+
+1. The **`Traj. Done`** column</br>
+A red entry indicates that the observables file has to be cleaned, because it contains repeated trajectories.
+This number coincides with the number of lines of the output files if this has not to be cleaned, otherwise it contains the difference between the trajectory number on the last and on the first line.
+
+1. The **`Acceptance`** columns</br>
+The two acceptance rate columns may contain red, dark orange, green, yellow or orange entries, depending on the value.
+If the acceptance is too low and then red or dark orange, the simulations should be stopped and continued doing more integration steps in the molecular dynamics part.
+Yellow and orange acceptance rates are higher than optimal (green) values.
+
+1. The **`integration steps`** column</br>
+Here no special colour code is used and the number of integration steps used in the molecular dynamics part of the simulations are reported.
+
+1. The **`Status`** column</br>
+It can contain either `notQueued` or `PENDIND` (in yellow) or `RUNNING` (in green).
+
+1. The **`Max DS`** column </br>
+A red entry signals that suspiciously large differences of Hamiltonians in the Metropolis test have been detected and it could mean that an I/O error occurred or that something broke.
+This check is not done for thermalisations, where big differences can occur.
+
+1. The **`Last tr. finished`** column</br>
+Using the date and time of the last modification of the output file, the seconds elapsed since the last measurements are here printed.
+A red entry signal that such a number has become too large and the corresponding simulation is either finished or probably stuck.
+
+1. The **`Tr. number`** column</br>
+Here the number of the last trajectory is printed.
+It is in general different from the number of trajectories done, because of a possible previous thermalisation or simply because the first trajectory is the number `0`.
+
+1. The **`time per trajectory`** column</br>
+In general this column will contain many `notMeasured` strings.
+Using the secondary option **`--measureTime`**, the times in seconds needed to complete the last trajectory and to complete one on average are printed.
+
+
+If some information cannot be obtained because of any reason, `BaHaMAS` goes on, simply printing a series of minus `----` in the correspondent field.
+This implies to always obtain the same layout.
 
 <a name="database" />
 
