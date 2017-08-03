@@ -304,3 +304,74 @@ This implies to always obtain the same layout.
 <a name="database" />
 
 ## Getting the project overview
+
+The `--database` option of `BaHaMAS` was developed to keep under control **all** the simulations run in a project and it is incredibly useful to routinely check the produced data.
+It has to be thought as a kind of different mode in which `BaHaMAS` can be run or even as a different (sub)program and, because of that, the database functionality has a separate helper and separate options.
+Entering the database mode via the `--database` option, it is possible to
+* display part of the database customising the layout or
+* update the database (also periodically) or
+* produce a report of the full project and/or show a subset of simulations.
+
+The first two possibilities above come with some optional additional options and it is better to discuss each feature in more detail.
+
+#### Displaying and filtering the database
+
+This is the default behaviour of the database, which means that, if `BaHaMAS` is run only with the `--database` option, then the full database is displayed.
+Here, the user has the freedom to customise the layout of the table which is printed to the standard output.
+To specify which column should be displayed (and in which order), the **`--columns`** option has to be used, followed by one or more strings corresponding to the header of the columns.
+The **available fields** are specified in the database helper and the short explaination there provided should not need further explainations.
+For example, to display the mass, the spatial temporal extent, the beta value, the accumulated statistics and the status of the simulation exactly in this order, the option </br> `--columns ${massPrefix} ns beta_chain_type trajNo status` has to be provided, where `${massPrefix}` has to be substituted with the mass prefix (usually `mass` in staggered simulations and `k` in Wilson ones).
+Providing the **`--sum`** option, the total number of trajectories of each parameter set will be calculated and displayed.  
+If running the database from where also the `--liststatus` option of `BaHaMAS` is run, i.e. from where the betas folder are placed, just because interested in displaying only the simulations there present, then it would be needed to specify one filtering option for each parameter contained in the path.
+This can become quite annoying and it can be easily done by `BaHaMAS` alone.
+Just use the **`--local`** option in order to filter the database using the parameters contained in the path.
+At the moment, this option requires *all* parameters to be extracted from the path.
+Said differently, it has to be used from the innermost directory.  
+The last updated database per day is stored in the `BHMAS_databaseGlobalPath` folder specifying in the [`BaHaMAS` setup](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setup).
+It could be necessary, to display not the most recently produced database, but a previous one.
+To do so, use the **`--file`** option followed by the name of the file containing the database you wish to display.
+
+#### Updating the database
+
+To update the database, it is sufficient to use the **`--update`** option.
+By default, `BaHaMAS` will look for all existing directories containing data and it will update the database.
+For large projects, and also depending on the cluster filesystem, this operation may take a while.
+Moreover, if, for example, some simulations are finished and they will not be continued, it could be desirable to exclude them to the database.
+It is then possible to tell `BaHaMAS` to consider only some folders when updating the database.
+In order to do so, you should create a file containing the **global path** to the directories where the beta folders you wish to have in the database are placed.
+A typical line will read something like `/pathToSubmitDisk/nameOfTheProject/NfX/muiX/massXXXX/ntX/nsXX` and lines starting with `#` will be ignored.
+Once ready, such a file can be given to `BaHaMAS` as value of the **`--file`** option, of course, together with `--update`.  
+One of the main advantage of having the `--database` option is that to display the information about a bunch of simulationsis immediate and, then, almost always much faster than using the `--liststatus` option.
+On the other hand, though, the simulation status printed using the database will be referring to some point in time in the past, precisely to when the database was updated.
+It is then important to regularly update it and this is possible with two slightly different approaches.
+* Specifying a **sleep time** after the `--update` option, the database will be repeatedly updated .
+Such a sleep time is a string *without spaces* with numbers followed by d (days), h (hours), m (minuites) and s (seconds).
+Specifying `2h30m`, the database will be updated every two hours and half.
+* Specifying an **update time** after the `--update` option, the database will be updated once per day, always at the same time.
+Such an update time has to be provided in the format `hh:mm:ss` with 24h format for hours (seconds or minutes and seconds can be omitted).
+
+If you decide to use one of these two features, it can be useful to run `BaHaMAS` in background in, for example, a screen session, to avoid it to be killed when closing the ssh connection to the cluster.
+
+#### Report and show from the database
+
+One of the most useful features of `BaHaMAS` is, without any doubt, the **`--report`** option of the database mode.
+Using it, a report plenty of information about *all* the simulations contained in the databased is produced.
+In it simulations are counted according to some criterions like
+* running on probably problematic hardware (e.g. I/O errors occurred),
+* having too low, low, optimal high or too high acceptance rate,
+* being pending or running,
+* being stuck or finished,
+* just running fine,
+* having the output files to be cleaned.
+
+Next to each group, you will find the number of simulations with such a characteristic.
+The colour of such a number helps interpreting the report.
+Any red entry signals that there is something to pay attention to and, probably, to be fixed.
+At the end of the report, the user is encouraged to the **`--show`** option of the database mode to display a set of simulations.
+This line is printed either in green, if the database did not encounter any problem, or in red, if something to be investigated was found.
+
+The **`--show`** option allows to display groups of simulation exactly as classified in the report.
+It interactively asks the user which group shall be displayed and the user has to pick up one from a list of alternatives.
+
+The typical pattern to regularly check the simulations of an ongoing project is to keep the database reasonably updated and, then, to look at the report from time to time (e.g. once a day).
+In case of red light, the show feature is used to quickly find the problematic runs and the user can handle *hundrends* of simulations with not so much work!
