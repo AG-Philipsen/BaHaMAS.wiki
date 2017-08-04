@@ -1,3 +1,16 @@
+
+***
+
+1. <a href="#basicIdea">The basic idea</a>
+1. <a href="#pathParameters">The physical parameters in the path</a>
+1. <a href="#betaValues">The beta values</a>
+1. <a href="#thermalisation">The thermalisation procedure</a>
+1. <a href="#disks">The submit- and the run- disks</a>
+
+***
+
+<a name="basicIdea" />
+
 ## The basic idea
 
 Running a simulation in LQCD to produce gauge configurations consists of few, simple steps.
@@ -21,6 +34,10 @@ But if one considers that in a typical real project hundreds of simulations are 
 Refer to the [Getting Started](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started) section to discover them!
 Here in the following you can find some general design decision, which are important to know in order to use the software.
 
+<a href="#top">Go to top :arrow_up:</a>
+
+
+<a name="pathParameters" />
 
 ## The physical parameters in the path
 
@@ -48,12 +65,21 @@ Therefore, there has never been the need of staying maximally general.
 However, all the information above is not hard-coded around in the code, but it is contained in global constant variables defined all together in the same file.
 This will help in the future to make further generalisations.
 
+<a href="#top">Go to top :arrow_up:</a>
+
+
+<a name="betaValues" />
 
 ## The beta values
 
 Once fixed the parameters contained in the path (i.e. when being inside a `[...]/NfX/muiX/massXXXX/ntX/nsXX` folder), the main remaining one is the value of beta, the lattice coupling.
 `BaHaMAS` uses a [betas file](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#betasFile) where the different values of betas at which simulations are run can be specified.
 This is especially convenient because it avoids to always have to specify the values of beta and, moreover, it is possible to easily operate on a subset of the simulations just commenting out some lines in the betas file.
+
+<a href="#top">Go to top :arrow_up:</a>
+
+
+<a name="thermalisation" />
 
 ## The thermalisation procedure 
 
@@ -80,7 +106,7 @@ Starting new, different chains from the same starting configuration is the only 
 The advantage is that some resources can be saved, but the first part of the history of the new chains will be highly correlated.
 This part should be discarded when the data are analysed.
 
-#### The beta folder naming scheme
+### The beta folder naming scheme
 
 `BaHaMAS` is able to deal with both strategies described above.
 It is up to the user to decide how to behave.
@@ -109,6 +135,10 @@ Possible examples are
 
 where the number at the end indicates how many trajectories have been done in the thermalisation.
 
+<a href="#top">Go to top :arrow_up:</a>
+
+
+<a name="disks" />
 
 ## The submit- and the run- disks
 
@@ -128,3 +158,5 @@ The run-disk, instead, is used to store the output files and the check-points of
 Additional folders needed to use some functionality of `BaHaMAS` can be placed anywhere, since it is enough to specify their location in the setup procedure.
 Observe that it is possible and often very convenient to specify the ***same*** location for both disks.
 This is not at all a problem and it is actually the way to go whenever, for example, the available space for permanent files is not large enough.
+
+<a href="#top">Go to top :arrow_up:</a>
