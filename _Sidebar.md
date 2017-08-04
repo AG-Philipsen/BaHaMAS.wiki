@@ -1,6 +1,6 @@
 ## Using BaHaMAS
 
-[Before starting](https://github.com/AG-Philipsen/BaHaMAS/wiki/Before-Starting)
+[Before starting](https://github.com/AG-Philipsen/BaHaMAS/wiki/Good-to-know-before-starting)
 
 [Overview](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview)
 

@@ -1,5 +1,3 @@
-## Good to know before starting
-
 If you think that `BaHaMAS` could help you in your daily work, it is probably worth giving it a try.
 As user, there are some aspects you should keep in mind before starting.
 They are here in the following summarised.
