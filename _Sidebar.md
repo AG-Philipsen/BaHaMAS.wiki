@@ -2,9 +2,9 @@
 
 [Before starting](https://github.com/AG-Philipsen/BaHaMAS/wiki/Good-to-know-before-starting)
 
-[Overview](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview)
+[General overview](https://github.com/AG-Philipsen/BaHaMAS/wiki/General-overview)
 
-[Getting Started](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started)
+[Getting started](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-started)
 
 
 
