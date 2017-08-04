@@ -104,6 +104,8 @@ This option gives access to the [database mode](https://github.com/AG-Philipsen/
 ||||
 |       | `--doNotUseMultipleChains` | **This option is DEPRECATED and its correctness is not guaranteed!** <br/> The multiple chains nomenclature is disabled. Beta folders are named just as `bX.XXXX` and no seed and no thermalisation are used. It was the first implemented approach which has been only partially maintained. We are not yet sure to completely delete this functionality in the future and, hence, we just discourage its use for the moment. |
 
+<a href="#top">Go to top :arrow_up:</a>
+
 
 <a name="setup" />
 
@@ -181,6 +183,8 @@ Then, either install one of them or follow the documentation for developer in or
 For example, setting `BHMAS_walltime` to `7-00:00:00` will attribute 7 days as default duration of every submitted job.
 Using later the `--walltime` option of `BaHaMAS` allows to change such a duration.
 
+<a href="#top">Go to top :arrow_up:</a>
+
 
 <a name="betasFile" />
 
@@ -252,6 +256,9 @@ Using again `g4000` would make the simulation stop at the 4000<sup>th</sup> traj
 `g1000` will be the correct field to be used in the betas file, even if the simulation crashes and it needs to be resumed.
 The reason behind this special case is that the number of trajectories produced coincides with the number of the last trajectory (plus one, if the first trajectory is the number 0).
 
+<a href="#top">Go to top :arrow_up:</a>
+
+
 <a name="simulationStatus" />
 
 ## Getting the simulation status
@@ -300,6 +307,9 @@ Using the secondary option **`--measureTime`**, the times in seconds needed to c
 
 If some information cannot be obtained because of any reason, `BaHaMAS` goes on, simply printing a series of minus `----` in the correspondent field.
 This implies to always obtain the same layout.
+
+<a href="#top">Go to top :arrow_up:</a>
+
 
 <a name="database" />
 
@@ -375,3 +385,5 @@ It interactively asks the user which group shall be displayed and the user has t
 
 The typical pattern to regularly check the simulations of an ongoing project is to keep the database reasonably updated and, then, to look at the report from time to time (e.g. once a day).
 In case of red light, the show feature is used to quickly find the problematic runs and the user can handle *hundrends* of simulations with not so much work!
+
+<a href="#top">Go to top :arrow_up:</a>
