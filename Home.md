@@ -1,12 +1,5 @@
 [[images/DocumentationCover.png]]
 
-***
-
-1. <a href="#intro">Introduction</a>
-1. <a href="#philosophy">The philosophy behind the code</a>
-
-***
-
 <a name="intro" />
 
 ## Introduction
