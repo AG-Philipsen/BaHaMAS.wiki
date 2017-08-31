@@ -159,8 +159,7 @@ Arrows indicate backups.
 Observe that the folder with the thermalised configurations can be put anywhere (even neither on the submit-disk nor on the run-disk) and the last configuration of a run is there copied only if the run is a thermalisation.
 The input file of the algorithm is copied from the submit-disk to the run-disk only to have one more copy of it.
 
-[[images/Run-Submit-Disks.png]]
-
+[[images/Run-Submit-Disks.png]]  
 Additional folders needed to use some functionality of `BaHaMAS` can be placed anywhere, since it is enough to specify their location in the setup procedure.
 Observe that it is possible, and often very convenient, to specify the ***same*** location for both disks.
 This is not at all a problem and it is actually the way to go whenever, for example, the available space for permanent files is not large enough.
