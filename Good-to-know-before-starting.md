@@ -8,9 +8,9 @@ If the supercomputer you need to work on has a different operative system, you p
 It is not only matter of aesthetics, but often colours have a meaning.
 Thus, if you decide to disable colours in the setup phase, consider that you will loose some functionality, too.
 If you are colour-blind, we sincerely apologise, but we do not have an alternative for you, at the moment, to entirely use our software.
-* The code is at the moment in a rapidly evolving phase and its structure could change in the near future, especially to accommodate new needs.
-Therefore its documentation as well cannot be considered as final.
-The main ideas will probably do not change, but some aspects may be modified.
+* The code is, at the moment, in a rapidly evolving phase and its structure could change in the near future, especially to accommodate new needs.
+Therefore, its documentation as well cannot be considered as final.
+The main ideas will probably not change, but some aspects may be modified.
 This could lead to (temporary) inconsistencies between what the code does and what you find described here.
 If so, we apologise for that, but we also encourage you to contact us.
 * `BaHaMAS` has few **system requirements** which needs to be fulfilled (otherwise the code will not run).
@@ -21,8 +21,9 @@ In particular, versions
   
   
   are required.
-  Even though no particular check is implemented in the code, some [GNU coreutils]() tools are used (e.g. `sort -V`) and a reasonably recent version of them should be installed.
-  Also [tput](http://linuxcommand.org/lc3_adv_tput.php) is used but it should be supplied with most Linux distributions.
+  Moreover, some [GNU coreutils](https://www.gnu.org/software/coreutils/coreutils.html) tools are used (e.g. `sort -V`) and a reasonably recent version of them should be installed.
+  Also [tput](http://linuxcommand.org/lc3_adv_tput.php) is used, but it should be supplied with most Linux distributions.
+  Consider that no particular check about the availability of these tools is implemented in the code and, therefore, `BaHaMAS` could stop running in an unexpected way if some of them is missing.
   Setting up `BaHaMAS`, either `dialog` or `whiptail` shall be available, but it is rarely not the case.
   At the moment, we recognise that the part of the code checking for required tools is not really complete (that is why we wrote here which are the main needed commands and maybe we forgot some...), but we have already planned some work about it.
 * Even if we try to stay as general as possible in our implementation, especially regarding the user input, this is *still* not true everywhere.

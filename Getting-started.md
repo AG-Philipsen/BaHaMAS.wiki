@@ -26,8 +26,9 @@ For some mutually exclusive option, secondary options can be specified.
 A secondary option is interpreted as such only if it follows the correspondent primary one.
 Because of this positional property, there are secondary options with the same name as different primary ones, but this is not a problem.
 
-Running `BaHaMAS` with the `-h` option, a complete list of the available option is printed to the standard output.
-Since only the minimal information is contained there, we described here in the following more in detail each option.
+Running `BaHaMAS` with the `-h` option, a complete list of the available options is printed to the standard output.
+Since only the minimal information is contained there, we describe here in the following more in detail each option.
+For the sake of clarity, they have been grouped according to common functionality (e.g. those to act on the betas file, those to submit jobs and those to monitor simulations).
 
 ### Mutually exclusive options
 
@@ -37,10 +38,21 @@ Use this option to start the `BaHaMAS` [interactive setup](https://github.com/AG
 ---
 
 * **`--completeBetasFile`**<br>
-Supposing to have to run many chains for the same beta, it is enough to insert only once the beta in the betas file and then run `BaHaMAS` with this option. In this way, new chains are added to the beta file in order to have as many chains as specified as value of the option. If no number is specified, 4 is used. New seeds are randomly drawn. 
+Supposing to have to run many chains for the same beta, it is enough to insert only once the beta in the betas file and then run `BaHaMAS` with this option.
+In this way, new chains are added to the betas file in order to have as many chains as specified as value of the option.
+If no number is specified, 4 is used.
+New seeds are randomly drawn.
+Observe that the betas file is completed also if it is only partially incomplete, while it is left unchanged if it is already complete.
+If some beta values have more chains that demanded, none of them is deleted, though.
 
 * **`-U`** or **`--uncommentBetas`**<br>
-Use this option to uncomment the specified beta(s) in the betas file (all remaining lines will be commented). The betas can be specified either with a seed or without. The string specified after the option can either contain the output of the `--liststatus` option (e.g. `X.XXXX_sYYYY_ZZ`), or simply beta values like `X.XXXX`, or a mix of both. The suffix `_ZZ` with the type of the chain is optional. If pure beta values are specified, then all seeds of the given beta value will be uncommented. If no value is specified, all the lines of the betas file are commented. 
+Use this option to uncomment the specified beta(s) in the betas file (all remaining lines will be commented).
+The betas can be specified either with a seed or without.
+The string specified after the option can either contain the output of the <a href="#liststatusOption">`--liststatus`</a> option, i.e.
+`X.XXXX_sYYYY_ZZ`, or simply beta values like `X.XXXX`, or a mix of both.
+The suffix `_ZZ` with the type of the chain is optional.
+If pure beta values are specified, then all seeds of the given beta value will be uncommented.
+If no value is specified, all the lines of the betas file are commented. 
 
 * **`-u`** or **`--commentBetas`**<br>
 The opposite option of `--uncommentBetas`.
@@ -48,42 +60,80 @@ The opposite option of `--uncommentBetas`.
 ---
 
 * **`-t`** or **`--thermalize`**<br>
-The [thermalisation](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview#the-thermalisation-procedure) either from a hot (i.e. random) configuration or from an already existing one is done for each uncommented beta in the betas file. If no thermalised configuration with the same physical parameters (except the beta value) exists in the thermalised configurations folder, then a thermalisation from hot is done. Otherwise, the thermalised configuration with the closest beta is used as starting point for the thermalisation. A beta folder with suffix `thermalizeFromHot` or `thermalizeFromConf` is created, respectively. Inside each newly created beta folder the input file for the simulation is produced and, then, the job-script files are created and submitted.
+The [thermalisation](https://github.com/AG-Philipsen/BaHaMAS/wiki/Overview#the-thermalisation-procedure) either from a hot (i.e. random) configuration or from an already existing one is done for each uncommented beta in the betas file.
+If no thermalised configuration with the same physical parameters (except the beta value) exists in the thermalised configurations folder, then a thermalisation from hot is done.
+Otherwise, the thermalised configuration with the closest beta is used as starting point for the thermalisation.
+A beta folder with suffix `thermalizeFromHot` or `thermalizeFromConf` is created, respectively.
+Inside each newly created beta folder the input file for the simulation is produced and, then, the job-script files are created and submitted.
 
 * **Running** `BaHaMAS` **without any mutually exclusive option** is equivalent to run it with the `--submit` option, except that the job-script files are not submitted.
 
 * **`-s`** or **`--submit`**<br>
-This is the standard use of `BaHaMAS` to prepare all the necessary files and folders for a simulation and to let it start. For each uncommented beta in the betas file, a new beta folder with suffix `continueWithNewChain` is created and inside it the input file for the simulation is produced. For this step to be successful, a *valid* thermalised configuration from which to start has to be present in the thermalised configurations folder. Valid means with the same physical parameters and possibly with the same seed (even though a different one is accepted, if the same seed provided in the betas file is not found). As last step, the job-script files are created and submitted.
+This is the standard use of `BaHaMAS` to prepare all the necessary files and folders for a simulation and to let it start.
+For each uncommented beta in the betas file, a new beta folder with suffix `continueWithNewChain` is created and inside it the input file for the simulation is produced.
+For this step to be successful, a *valid* thermalised configuration from which to start has to be present in the thermalised configurations folder.
+Valid means with the same physical parameters and possibly with the same seed (even though a different one is accepted, if the same seed provided in the betas file is not found).
+As last step, the job-script files are created and submitted.
 
 * **`--submitonly`**<br>
-This option is thought to be used after having run `BaHaMAS` without any mutually exclusive option and after having checked that everything is fine (e.g. the input files). It assumes and checks that, for each uncommented beta in the betas file, the simulations are ready to start. If this is really the case, the job-script files are submitted.
+This option is thought to be used after having run `BaHaMAS` without any mutually exclusive option and after having checked that everything is fine (e.g. the input files).
+For each uncommented beta in the betas file, if the simulations are ready to start (i.e. the beta folders and the input files are present), the job-script files are submitted.
 
 *  **`-i`** or **`--invertConfigurations`**<br>
-This option can be used to run a *measurement executable* onto the produced configurations. At the moment, it is really specific and it is thought to be used in combination with the inverter executable of [CL<sup>2</sup>QCD](https://github.com/AG-Philipsen/cl2qcd), but the plan is to make it more general. More information will be provided when ready.
+This option can be used to run a *measurement executable* onto the produced configurations.
+At the moment, it is really specific and it is thought to be used in combination with the inverter executable of [CL<sup>2</sup>QCD](https://github.com/AG-Philipsen/cl2qcd), but the plan is to make it more general.
+More information will be provided when ready.
 
-<a name="continueOption" />
+<a name="continueOption"/>
+
+
 * **`-c`** or **`--continue`**<br>
-To continue a simulation could mean to restart it from the last available long-term checkpoint, to resume it from a previous one, or to let it continue from the last saved temporary check-point. By check-point is meant the pair of files composed by a gauge configuration and the state of the pseudo-random number generator used in the simulation. Not all software may have the distinction between a long-term (i.e. stored and never overwritten) and a temporary (i.e. overwritten with a given frequency) checkpoint. Usually the files of a long-term check-point contain the trajectory number, while those of a temporary one have a suffix like `.save`. In order to resume the simulation from a long-term check-point, the `r` entry in the [betas file](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#betasFile) has to be used. If this is the case, the beta folder as well as the output file are brought back in time to the desired point (moving the to be deleted files into a `Trash_yyyy-mm-dd_hhmmss` folder created in the beta folder). Specifying the `--continue` option, for each uncommented beta in the betas file, the input file is modified according to the other provided options and according to the information contained in the beta file. Afterwards, the job-script files are created and submitted. Observe that a numeric value could be passed to the option, in order to resume all the simulations until such a trajectory number, but this behaviour could conflict [with other provided information](https://github.com\/AG-Philipsen/BaHaMAS/wiki/Getting-Started#resuming-a-simulation).
+To continue a simulation could mean to restart it from the last available long-term checkpoint, to resume it from a previous one, or to let it continue from the last saved temporary check-point.
+By check-point is meant the pair of files composed by a gauge configuration and the state of the pseudo-random number generator used in the simulation.
+Not all software may have the distinction between a long-term (i.e. stored and never overwritten) and a temporary (i.e. overwritten with a given frequency) checkpoint.
+Usually the files of a long-term check-point contain the trajectory number, while those of a temporary one have a suffix like `.save`.
+In order to resume the simulation from a long-term check-point, the `r` entry in the [betas file](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#betasFile) has to be used.
+If this is the case, the content of the beta folder as well as the output file are brought back in time to the desired point (moving the to-be-deleted files into a `Trash_yyyy-mm-dd_hhmmss` folder created in the beta folder).
+Specifying the `--continue` option, for each uncommented beta in the betas file, the input file is modified according to the other provided options and according to the information contained in the betas file.
+Afterwards, the job-script files are created and submitted.
+Observe that a numeric value could be passed to the option, in order to resume all the simulations until such a trajectory number, but this behaviour could conflict [with other provided information](https://github.com\/AG-Philipsen/BaHaMAS/wiki/Getting-Started#resuming-a-simulation).
 
 * **`-C`** or **`--continueThermalization`**<br>
-This option works exactly in the same way as the `--continue` one, but it has to be used on simulations in the thermalisation phase. Which kind of thermalisation (from hot or from conf) has to be continued will be automatically determined as done in the `--thermalize` option.
+This option works exactly in the same way as the `--continue` one, but it has to be used on simulations in the thermalisation phase.
+Which kind of thermalisation (from hot or from conf) has to be continued will be automatically determined as done in the `--thermalize` option.
 
 ---
 
 * **`-j`** or **`--jobstatus`**<br>
-It displays information about the queued jobs of the user, using colours to distinguish between different states (running, pending or something else). A different user on the cluster can be specified using the secondary option **`-u`** or **`--user`**. To obtain an overview about all the queued jobs of the (specified) partition, use the secondary option **`-a`** or **`--all`**. Using the secondary option **`-l`** or **`--local`** only the information about jobs submitted from the present position (or from a sub-folder of it) is displayed.
+It displays information about the queued jobs of the user, using colours to distinguish between different states (running, pending or something else).
+A different user on the cluster can be specified using the secondary option **`-u`** or **`--user`**.
+To obtain an overview about all the queued jobs of the (specified) partition, use the secondary option **`-a`** or **`--all`**.
+Using the secondary option **`-l`** or **`--local`** only the information about jobs submitted from the present position (or from a sub-folder of it) is displayed.
+
+<a name="liststatusOption" />
+
 
 * **`-l`** or **`--liststatus`**<br>
-This option has to be used from the directory where all the beta folders are. It produces [a table rich of information](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#simulationStatus) about all the available simulations. 
+This option has to be used from the directory where all the beta folders are.
+It produces [a table rich of information](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#simulationStatus) about all the available simulations. 
 
 * **`--cleanOutputFiles`**<br>
-The output file(s) for each uncommented beta in the betas file is checked for repeated lines with the same trajectory number. Only the first one is kept and the others are deleted. For safety reason, a backup of each file is done and left in the beta folder adding the date as suffix. Using the secondary option **`-a`** or **`--all`**, all the beta folders are considered.
+The output file(s) for each uncommented beta in the betas file is checked for repeated lines with the same trajectory number.
+Only the first one is kept and the others are deleted.
+For safety reason, a backup of each file is done and left in the beta folder adding the date as suffix.
+Using the secondary option **`-a`** or **`--all`**, all the beta folders are considered.
 
 * **`--accRateReport`**<br>
-For each uncommented beta in the betas file, the acceptance rates every 1000 trajectories will be calculated and summarised in a table. If a number is specified, this is used as interval width. Only the acceptance for complete intervals is calculated.
+For each uncommented beta in the betas file, the acceptance rates every 1000 trajectories will be calculated and summarised in a table.
+If a number is specified, this is used as interval width.
+Only the acceptance for complete intervals is calculated.
 
 * **`-d`** or **`--database`**<br>
-This option gives access to the [database mode](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#database), which can be though as a subprogram plenty of functionality. Run `BaHaMAS` with the option `--helpDatabase` to get an explanation about the various possibilities. To work with the database, specify the `--database` option followed by all the database options. Differently said, all options given after `--database` are options for the database subprogram. For example, `-du` is equivalent to `--helpDatabase`, because it asks the helper directly to the database.
+This option gives access to the [database mode](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#database), which can be though as a subprogram with plenty of functionality.
+Run `BaHaMAS` with the option `--helpDatabase` to get an explanation about the various possibilities.
+To work with the database, specify the `--database` option followed by any of the database options.
+Differently said, all options given after `--database` are options for the database subprogram.
+For example, `-dh` is equivalent to `--helpDatabase`, because it asks the helper directly to the database.
 
 ### Optional options
 
@@ -97,7 +147,7 @@ This option gives access to the [database mode](https://github.com/AG-Philipsen/
 | `-F`  | `--confSavePointFrequency` | Number of trajectory every which a temporary check-point is created. |
 | `-p`  | `--doNotMeasurePbp`        | Switch off the chiral condensate measurement |
 | `-w`  | `--walltime`               | Specify the simulation(s) wall time. Two formats are possible. Either `[days-]hours:min:sec`, where not all cluster schedulers could accept the `days-` syntax, or `XdYhWmZs`, where `X`, `Y`, `W` and `Z` are natural numbers (not all have to be specified). |
-|       | `--partition`              | Name of the partition of the cluster where simulation must be run. |
+|       | `--partition`              | Name of the partition of the cluster where simulations must be run. |
 |       | `--constraint`             | Hardware constraint for the simulations to be run. |
 |       | `--node`                   | Specific node or node-list to be used. |
 |       | `--resource`               | Specific cluster resource to be used. |
@@ -113,15 +163,15 @@ This option gives access to the [database mode](https://github.com/AG-Philipsen/
 
 Using the `--setup` option it is possible to configure `BaHaMAS`, providing it with all the user information needed to work properly.
 In the setup, you will be asked to fill out a form with a very rudimentary, but functional GUI.
-`BaHaMAS` is plenty of functionality and, therefore, you will be asked to provide quite some information.
+`BaHaMAS` has plenty of functionality and, therefore, you will be asked to provide quite some information.
 Nevertheless, if you plan to use only some features (e.g. you would like just to monitor your simulations), then you will not need to fill out the form completely.
 Consider that you can *at any time* run again `BaHaMAS` with the `--setup` option, in order to modify or add some information.
-Moreover, if you did not fill out a needed field, you will be notified running the software.
+Moreover, if you did not fill out a needed field, you will be notified when running the software.
 
 At the beginning of the setup, you are asked if you would like to activate coloured output.
 Since some functionality is based on colours, we highly recommend to enable this feature.
 At the moment, `BaHaMAS` is thought to be run in a terminal which support 256 colours.
-Around in the web there are some discussion about how to understand [how many colours a terminal emulator supports](https://unix.stackexchange.com/questions/23763/checking-how-many-colors-my-terminal-emulator-supports/23789#23789).
+Around in the web there are some discussions about how to understand [how many colours a terminal emulator supports](https://unix.stackexchange.com/questions/23763/checking-how-many-colors-my-terminal-emulator-supports/23789#23789).
 Even though some people worked on [scripts to get the number of supported colours](https://github.com/l0b0/xterm-color-count), it does not seem to be easy to make a universal script.
 We are aware that using the 256 colours scheme may be a limitation for some user, but on the other hand the [list of terminals supporting 256 colours](https://fedoraproject.org/wiki/Features/256_Color_Terminals#Documentation) seems to be long enough to justify our decision.
 We do not exclude to provide a reduced coloured output support in the future.
@@ -145,9 +195,9 @@ Here in the following some additional information about the meaning of each fiel
 | `BHMAS_acceptanceColumn`         | Number of the column containing the outcome (0 or 1) of the Metropolis step. Numbering starts from 1. |
 | `BHMAS_useRationalApproxFiles`   | Whether to read the approximation coefficients from file. |
 | `BHMAS_rationalApproxGlobalPath` | Folder containing the rational approximation files. |
-| `BHMAS_approxHeatbathFilename`   | Approximation to draw the  pseudofermion fields. |
-| `BHMAS_approxMDFilename`         | Approximation for the molecular dynamics. |
-| `BHMAS_approxMetropolisFilename` | Approximation for the Metropolis test. |
+| `BHMAS_approxHeatbathFilename`   | Rational approx. to draw the  pseudofermion fields. |
+| `BHMAS_approxMDFilename`         | Rational approx. for the molecular dynamics. |
+| `BHMAS_approxMetropolisFilename` | Rational approx. for the Metropolis test. |
 | `BHMAS_databaseFilename`         | Name of the file containing the database. |
 | `BHMAS_databaseGlobalPath`       | Folder where the the database files are stored. |
 | `BHMAS_inverterGlobalPath`       | Executable to act on produced configuration. |
@@ -198,7 +248,7 @@ The betas file can be thought as a local configuration file for a set of simulat
 * All the other fields may be specified in any order using a given prefix.
 * Whole lines or part of them can be commented-out using the `#` symbol.
 
-Using it in a smart way allows to handle simulation in a very convenient and comfortable way.
+Using it in a smart way allows to handle simulations in a very convenient and comfortable way.
 `BaHaMAS` is quite strict parsing the betas file and each field has to respect a precise format, which is worth summarising here in the following, together with a short description.
 
 | Prefix | Extended Reg. Expr. | Description |
@@ -269,7 +319,7 @@ Using the secondary option **`--showOnlyQueued`**, only the information about su
 The content of each column should be self-explanatory, but since almost each column can be coloured in different ways in order to give a specific information, it is worth going through each of them, explaining the colour scheme we used.
 
 1. The **`Beta`** column</br>
-A short version of the beta folder name is here printed as `X.XXXX_sYYYY_ZZ` where the suffix is `_fH` for thermalisations from hot, `_fC` for thermalisations from conf and `_NC` for new chains.
+A short version of the beta folder name is here printed as `X.XXXX_sYYYY_ZZ` where the suffix `_ZZ` is `_fH` for thermalisations from hot, `_fC` for thermalisations from conf and `_NC` for new chains.
 A red entry in the `Beta` column signals that for such a simulation some observables have changed despite that, in the Metropolis test, the new configuration has been rejected and the stored configuration is identical to the previous one.
 Usually this is connected to a hardware (e.g. I/O) problem.
 
@@ -286,7 +336,7 @@ Yellow and orange acceptance rates are higher than optimal (green) values.
 Here no special colour code is used and the number of integration steps used in the molecular dynamics part of the simulations are reported.
 
 1. The **`Status`** column</br>
-It can contain either `notQueued` or `PENDIND` (in yellow) or `RUNNING` (in green).
+It can contain either `notQueued` or `PENDING` (in yellow) or `RUNNING` (in green).
 
 1. The **`Max DS`** column </br>
 A red entry signals that suspiciously large differences of Hamiltonians in the Metropolis test have been detected and it could mean that an I/O error occurred or that something broke.
@@ -294,7 +344,7 @@ This check is not done for thermalisations, where big differences can occur.
 
 1. The **`Last tr. finished`** column</br>
 Using the date and time of the last modification of the output file, the seconds elapsed since the last measurements are here printed.
-A red entry signal that such a number has become too large and the corresponding simulation is either finished or probably stuck.
+A red entry signals that such a number has become too large and the corresponding simulation is either finished or probably stuck.
 
 1. The **`Tr. number`** column</br>
 Here the number of the last trajectory is printed.
@@ -336,7 +386,7 @@ If running the database from where also the `--liststatus` option of `BaHaMAS` i
 This can become quite annoying and it can be easily done by `BaHaMAS` alone.
 Just use the **`--local`** option in order to filter the database using the parameters contained in the path.
 At the moment, this option requires *all* parameters to be extracted from the path.
-Said differently, it has to be used from the innermost directory.  
+Said differently, it has to be used from the innermost directory (i.e. from where the betas folder are present).  
 The last updated database per day is stored in the `BHMAS_databaseGlobalPath` folder specifying in the [`BaHaMAS` setup](https://github.com/AG-Philipsen/BaHaMAS/wiki/Getting-Started#setup).
 It could be necessary, to display not the most recently produced database, but a previous one.
 To do so, use the **`--file`** option followed by the name of the file containing the database you wish to display.
@@ -351,7 +401,7 @@ It is then possible to tell `BaHaMAS` to consider only some folders when updatin
 In order to do so, you should create a file containing the **global path** to the directories where the beta folders you wish to have in the database are placed.
 A typical line will read something like `/pathToSubmitDisk/nameOfTheProject/NfX/muiX/massXXXX/ntX/nsXX` and lines starting with `#` will be ignored.
 Once ready, such a file can be given to `BaHaMAS` as value of the **`--file`** option, of course, together with `--update`.  
-One of the main advantage of having the `--database` option is that to display the information about a bunch of simulationsis immediate and, then, almost always much faster than using the `--liststatus` option.
+One of the main advantage of having the `--database` option is that to display the information about a bunch of simulations is immediate and, then, almost always much faster than using the `--liststatus` option.
 On the other hand, though, the simulation status printed using the database will be referring to some point in time in the past, precisely to when the database was updated.
 It is then important to regularly update it and this is possible with two slightly different approaches.
 * Specifying a **sleep time** after the `--update` option, the database will be repeatedly updated .
@@ -365,10 +415,10 @@ If you decide to use one of these two features, it can be useful to run `BaHaMAS
 #### Report and show from the database
 
 One of the most useful features of `BaHaMAS` is, without any doubt, the **`--report`** option of the database mode.
-Using it, a report plenty of information about *all* the simulations contained in the databased is produced.
+Using it, a report with plenty of information about *all* the simulations contained in the databased is produced.
 In it simulations are counted according to some criterions like
 * running on probably problematic hardware (e.g. I/O errors occurred),
-* having too low, low, optimal high or too high acceptance rate,
+* having too low, low, optimal, high or too high acceptance rate,
 * being pending or running,
 * being stuck or finished,
 * just running fine,
@@ -380,7 +430,7 @@ Any red entry signals that there is something to pay attention to and, probably,
 At the end of the report, the user is encouraged to the **`--show`** option of the database mode to display a set of simulations.
 This line is printed either in green, if the database did not encounter any problem, or in red, if something to be investigated was found.
 
-The **`--show`** option allows to display groups of simulation exactly as classified in the report.
+The **`--show`** option allows to display groups of simulations exactly as classified in the report.
 It interactively asks the user which group shall be displayed and the user has to pick up one from a list of alternatives.
 
 The typical pattern to regularly check the simulations of an ongoing project is to keep the database reasonably updated and, then, to look at the report from time to time (e.g. once a day).
