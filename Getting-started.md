@@ -318,39 +318,39 @@ At the moment, the betas file is completely ignored and all the betas folder are
 Using the secondary option **`--showOnlyQueued`**, only the information about submitted simulations will be displayed.
 The content of each column should be self-explanatory, but since almost each column can be coloured in different ways in order to give a specific information, it is worth going through each of them, explaining the colour scheme we used.
 
-1. The **`Beta`** column</br>
+1. The **`Beta`** column  
 A short version of the beta folder name is here printed as `X.XXXX_sYYYY_ZZ` where the suffix `_ZZ` is `_fH` for thermalisations from hot, `_fC` for thermalisations from conf and `_NC` for new chains.
 A red entry in the `Beta` column signals that for such a simulation some observables have changed despite that, in the Metropolis test, the new configuration has been rejected and the stored configuration is identical to the previous one.
 Usually this is connected to a hardware (e.g. I/O) problem.
 
-1. The **`Traj. Done`** column</br>
+1. The **`Traj. Done`** column  
 A red entry indicates that the observables file has to be cleaned, because it contains repeated trajectories.
 This number coincides with the number of lines of the output files if this has not to be cleaned, otherwise it contains the difference between the trajectory number on the last and on the first line.
 
-1. The **`Acceptance`** columns</br>
+1. The **`Acceptance`** columns  
 The two acceptance rate columns may contain red, dark orange, green, yellow or orange entries, depending on the value.
 If the acceptance is too low and then red or dark orange, the simulations should be stopped and continued doing more integration steps in the molecular dynamics part.
 Yellow and orange acceptance rates are higher than optimal (green) values.
 
-1. The **`integration steps`** column</br>
+1. The **`integration steps`** column  
 Here no special colour code is used and the number of integration steps used in the molecular dynamics part of the simulations are reported.
 
-1. The **`Status`** column</br>
+1. The **`Status`** column  
 It can contain either `notQueued` or `PENDING` (in yellow) or `RUNNING` (in green).
 
-1. The **`Max DS`** column </br>
+1. The **`Max DS`** column   
 A red entry signals that suspiciously large differences of Hamiltonians in the Metropolis test have been detected and it could mean that an I/O error occurred or that something broke.
 This check is not done for thermalisations, where big differences can occur.
 
-1. The **`Last tr. finished`** column</br>
+1. The **`Last tr. finished`** column  
 Using the date and time of the last modification of the output file, the seconds elapsed since the last measurements are here printed.
 A red entry signals that such a number has become too large and the corresponding simulation is either finished or probably stuck.
 
-1. The **`Tr. number`** column</br>
+1. The **`Tr. number`** column  
 Here the number of the last trajectory is printed.
 It is in general different from the number of trajectories done, because of a possible previous thermalisation or simply because the first trajectory is the number `0`.
 
-1. The **`time per trajectory`** column</br>
+1. The **`time per trajectory`** column  
 In general this column will contain many `notMeasured` strings.
 Using the secondary option **`--measureTime`**, the times in seconds needed to complete the last trajectory and to complete one on average are printed.
 
@@ -380,7 +380,8 @@ This is the default behaviour of the database, which means that, if `BaHaMAS` is
 Here, the user has the freedom to customise the layout of the table which is printed to the standard output.
 To specify which column should be displayed (and in which order), the **`--columns`** option has to be used, followed by one or more strings corresponding to the header of the columns.
 The **available fields** are specified in the database helper and the short explaination there provided should not need further explainations.
-For example, to display the mass, the spatial temporal extent, the beta value, the accumulated statistics and the status of the simulation exactly in this order, the option </br> `--columns ${massPrefix} ns beta_chain_type trajNo status` has to be provided, where `${massPrefix}` has to be substituted with the mass prefix (usually `mass` in staggered simulations and `k` in Wilson ones).
+For example, to display the mass, the spatial temporal extent, the beta value, the accumulated statistics and the status of the simulation exactly in this order, the option  
+`--columns ${massPrefix} ns beta_chain_type trajNo status` has to be provided, where `${massPrefix}` has to be substituted with the mass prefix (usually `mass` in staggered simulations and `k` in Wilson ones).
 Providing the **`--sum`** option, the total number of trajectories of each parameter set will be calculated and displayed.  
 If running the database from where also the `--liststatus` option of `BaHaMAS` is run, i.e. from where the betas folder are placed, just because interested in displaying only the simulations there present, then it would be needed to specify one filtering option for each parameter contained in the path.
 This can become quite annoying and it can be easily done by `BaHaMAS` alone.
