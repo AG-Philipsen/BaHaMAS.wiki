@@ -340,6 +340,9 @@ It can contain either `notQueued` or `PENDING` (in yellow) or `RUNNING` (in gree
 
 1. The **`Max DS`** column   
 A red entry signals that suspiciously large differences of Hamiltonians in the Metropolis test have been detected and it could mean that an I/O error occurred or that something broke.
+The number reported in this column is how far from the mean value is the furthest `DS` in the history (in standard deviations unit).
+For example, **2.35** would mean that there was a spike at **2.35 &sigma;** from the mean value.
+Only trajectories with a `DS` corresponding to an acceptance probability smaller than 1 are considered.
 This check is not done for thermalisations, where big differences can occur.
 
 1. The **`Last tr. finished`** column  
