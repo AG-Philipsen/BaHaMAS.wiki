@@ -338,12 +338,13 @@ Here no special colour code is used and the number of integration steps used in 
 1. The **`Status`** column  
 It can contain either `notQueued` or `PENDING` (in yellow) or `RUNNING` (in green).
 
-1. The **`Max DS`** column   
+1. The **`MaxSpikeDS/s [>4s,>5s #|th.]`** column   
 A red entry signals that suspiciously large differences of Hamiltonians in the Metropolis test have been detected and it could mean that an I/O error occurred or that something broke.
 The number reported in this column is how far from the mean value is the furthest `DS` in the history (in standard deviations unit).
-For example, **2.35** would mean that there was a spike at **2.35 &sigma;** from the mean value.
+For example, **2.35** would mean that a spike at **2.35 &sigma;** from the mean value occurred.
 Only trajectories with a `DS` corresponding to an acceptance probability smaller than 1 are considered.
 This check is not done for thermalisations, where big differences can occur.
+In square brackets the number of occurred (left of `|`) and expected (right of `|`) `DS` beyond **4** and **5 &sigma;** are reported.
 
 1. The **`Last tr. finished`** column  
 Using the date and time of the last modification of the output file, the seconds elapsed since the last measurements are here printed.
