@@ -338,12 +338,16 @@ Here no special colour code is used and the number of integration steps used in 
 1. The **`Status`** column  
 It can contain either `notQueued` or `PENDING` (in yellow) or `RUNNING` (in green).
 
-1. The **`MaxSpikeDS/s [>4s,>5s #|th.]`** column   
+1. The **`MaxSpikeDS/s`** column   
 A red entry signals that suspiciously large differences of Hamiltonians in the Metropolis test have been detected and it could mean that an I/O error occurred or that something broke.
 The number reported in this column is how far from the mean value is the furthest `DS` in the history (in standard deviations unit).
 For example, **2.35** would mean that a spike at **2.35 &sigma;** from the mean value occurred.
 This check is not done for thermalisations, where big differences can appear.
-In square brackets the number of occurred (left of `|`) and expected (right of `|`) `DS` beyond **4** and **5 &sigma;** are reported.
+
+1. The **`Plaq: <Last1000>  Pmax-Pmin  MaxSpikeDP/s`** column   
+These three columns carry information about the plaquette values.
+In the first the average of the last 1000 values is reported, `Pmax-Pmin` refers to the (smallest) interval in which all values of the plaquette occur (in the whole history), while `MaxSpikeDP/s` is the analogue of `MaxSpikeDS/s` column but using the plaquette as quantity istead of `DS`.
+A red entry in this last column, which appears in case of suspiciously large values, might signal I/O errors or that something broke.
 
 1. The **`Last tr. finished`** column  
 Using the date and time of the last modification of the output file, the seconds elapsed since the last measurements are here printed.
