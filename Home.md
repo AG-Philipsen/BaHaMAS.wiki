@@ -8,7 +8,7 @@ Each supercomputer has a job scheduler which automatically controls the executio
 Therefore, the typical way to run a simulation on a cluster is to write a job-script and to submit it.
 In this way a job is queued and the job scheduler will handle it.
 Obviously, in the job-script there are the commands to run the LQCD simulation, which in turn often uses an input file.
-Without deepening more into details, it is enough to know that in the job-script the value of the physical parameters for the simulation have to be specified and doing it by hand is the most error-prone way to proceed.
+Without deepening more into details, it is enough to know that in the input file the values of the physical parameters for the simulation have to be specified and doing it by hand is the most error-prone way to proceed.
 This can work for one or two simulations, not for hundreds.
 Moreover, any standard LQCD software produces checkpoints, from which a simulation can be resumed in case of any technical problem.
 To resume a simulation from the last or from a previous checkpoint another job-script has to be produced and submitted and some cleaning operations in the folder where the data are stored are encouraged to keep it in order.
