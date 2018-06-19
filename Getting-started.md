@@ -358,8 +358,8 @@ Here the number of the last trajectory is printed.
 It is in general different from the number of trajectories done, because of a possible previous thermalisation or simply because the first trajectory is the number `0`.
 
 1. The **`time per trajectory`** column  
-In general this column will contain many `notMeasured` strings.
-Using the secondary option **`--measureTime`**, the times in seconds needed to complete the last trajectory and to complete one on average are printed.
+This column will contain the times in seconds needed to complete the last trajectory and to complete one (on average).
+Using the secondary option **`--doNotMeasureTime`**, this column will show many `notMeasured` strings.
 
 
 If some information cannot be obtained because of any reason, `BaHaMAS` goes on, simply printing a series of minus `----` in the correspondent field.
